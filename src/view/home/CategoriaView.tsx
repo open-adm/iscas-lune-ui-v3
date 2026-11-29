@@ -2,6 +2,7 @@ import { BoxApp } from "@/components/Box/BoxApp";
 import { GridApp } from "@/components/Grid/GridApp";
 import { TextApp } from "@/components/Text/TextApp";
 import { rotas } from "@/config/ConfigRotas";
+import { limparAcentuacao } from "@/utils/LimparAcentuacao";
 import { useCategoriasContext } from "@/context/hooks/UseCategoriaContext";
 import { useNavigateApp } from "@/hooks/UseNavigateApp";
 import { useThemeApp } from "@/hooks/UseThemeApp";
@@ -26,7 +27,7 @@ export function CategoriaView() {
         {categorias.map((categoria) => (
           <GridApp xs={12} sm={3} md={3} key={categoria.id}>
             <Card
-              onClick={() => navigate(`${rotas.produto}/${categoria.descricao}`)}
+              onClick={() => navigate(`${rotas.produto}/${limparAcentuacao(categoria.descricao)}`)}
               sx={{
                 position: "relative",
                 overflow: "hidden",

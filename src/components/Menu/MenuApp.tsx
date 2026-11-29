@@ -1,4 +1,5 @@
 import { rotas } from "@/config/ConfigRotas";
+import { limparAcentuacao } from "@/utils/LimparAcentuacao";
 import { listaDeIcones } from "@/config/ListaDeIcones";
 import { useCategoriasContext } from "@/context/hooks/UseCategoriaContext";
 import { useNavigateApp } from "@/hooks/UseNavigateApp";
@@ -66,7 +67,7 @@ export function MenuApp(props: propsMenuApp) {
                 <DividerApp chip="Categorias" />
                 {categorias.map((categoria) => (
                   <ListItem key={categoria.id} disablePadding>
-                    <ListItemButton onClick={() => navegarMenu(`${rotas.produto}/${categoria.descricao}`)}>
+                    <ListItemButton onClick={() => navegarMenu(`${rotas.produto}/${limparAcentuacao(categoria.descricao)}`)}>
                       <ListItemText primary={categoria.descricao} />
                       <BoxApp display="flex" alignItems="center" gap="0.5rem">
                         <ChipApp label={`${categoria.quantidadeDeProdutos}`} />

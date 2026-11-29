@@ -1,10 +1,11 @@
 import { useApi } from "@/hooks/UseApi";
 import { ICategoria } from "@/types/Categoria";
+import { rotaListarCategorias } from "./rotas/CategoriaRotasApi";
 
 export function useCategoriaApi() {
     const api = useApi({
         method: "GET",
-        url: "ecommerce/categorias/listar",
+        url: rotaListarCategorias,
         statusInicial: "loading",
     });
 

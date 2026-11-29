@@ -1,12 +1,12 @@
 import { listaDeIcones } from "@/config/ListaDeIcones";
 import { AppCarrinhoContext } from "@/context/AppCarrinhoContext";
+import { useThemeApp } from "@/hooks/UseThemeApp";
 import { IProdutoEcommerce } from "@/types/Produto";
 import { cleanFormatMoney, formatMoney } from "@/utils/FormatMoney";
 import { useContext, useEffect, useState } from "react";
+import { BoxApp } from "../Box/BoxApp";
 import { Button } from "../Button/ButtonApp";
 import { useSnackbar } from "../SnackBar/UseSnackBar";
-import { useThemeApp } from "@/hooks/UseThemeApp";
-import { BoxApp } from "../Box/BoxApp";
 import { TextApp } from "../Text/TextApp";
 import styles from "./CarProduto.module.css";
 import { CardFoto } from "./CardFoto";
@@ -214,7 +214,7 @@ export function CardProdutoV2(props: propsCardProduto) {
             itens.length > 0 && (
               <div key={titulo}>
                 <div className={styles.colunas}>
-                  <span>{titulo} / Estoque</span>
+                  <span>{titulo}</span>
                   <span>Quantidade</span>
                   <span>Valor un.</span>
                 </div>

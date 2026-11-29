@@ -53,6 +53,7 @@ export function CardPesoTamanhoV2(props: propsCardPesoTamanho) {
       <TextApp
         titulo={props.valorUnitario != null ? formatMoney(props.valorUnitario) : "—"}
         color={props.temEstoqueDisponivel ? "success" : "text.disabled"}
+        fontSize="12px"
         fontWeight={600}
         textAlign="right"
       />

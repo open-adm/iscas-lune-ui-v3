@@ -19,6 +19,7 @@ import { IPaginacaoResponse } from "@/types/PaginacaoResponse";
 import { IPeso } from "@/types/Peso";
 import { IProdutoEcommerce } from "@/types/Produto";
 import { ITamanhos } from "@/types/Tamanho";
+import { limparAcentuacao } from "@/utils/LimparAcentuacao";
 import { Drawer, Pagination } from "@mui/material";
 import { ReactNode, useEffect, useState } from "react";
 
@@ -93,15 +94,16 @@ export function ViewProduto(props: ViewProdutoProps) {
   }
 
   useEffect(() => {
-    if (!props?.slug || categorias.length === 0) {
+    if (!props.slug) {
       carregarProdutos([], [], [], 1);
       return
     }
 
-    const slug = decodeURIComponent(props.slug as string ?? '');
+    if (categorias.length === 0) return;
 
+    const slug = limparAcentuacao(props.slug);
     const categoria = categorias.find(
-      (x) => x.descricao.trim() === slug
+      (x) => limparAcentuacao(x.descricao) === slug
     );
 
     if (!categoria) return;
@@ -111,7 +113,7 @@ export function ViewProduto(props: ViewProdutoProps) {
     carregarProdutos(novasCategoriasIds, [], [], 1);
     setCategoriasIds(novasCategoriasIds);
 
-  }, [props?.slug]);
+  }, [props.slug, categorias]);
 
   useEffect(() => {
     async function carregarFiltros() {
@@ -142,7 +144,10 @@ export function ViewProduto(props: ViewProdutoProps) {
                 categoriasIds={categoriasIds}
                 pesosIds={pesosIds}
                 tamanhosIds={tamanhosIds}
-                filtrar={filtrar}
+                filtrar={(id, value, tipoFiltro) => {
+                  setOpen(false);
+                  return filtrar(id, value, tipoFiltro);
+                }}
                 height="calc(100vh - 100px)"
                 width="100%" />
             }

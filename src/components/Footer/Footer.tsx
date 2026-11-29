@@ -1,6 +1,7 @@
 "use client";
 
 import { rotas } from "@/config/ConfigRotas";
+import { limparAcentuacao } from "@/utils/LimparAcentuacao";
 import { listaDeIcones } from "@/config/ListaDeIcones";
 import { useCategoriasContext } from "@/context/hooks/UseCategoriaContext";
 import { useNavigateApp } from "@/hooks/UseNavigateApp";
@@ -29,7 +30,7 @@ export function Footer() {
           <BoxApp display="flex" flexDirection="column">
             {categorias.map((categoria) => (
               <Button
-                onClick={() => navigate(`${rotas.produto}/${categoria.descricao}`)}
+                onClick={() => navigate(`${rotas.produto}/${limparAcentuacao(categoria.descricao)}`)}
                 key={categoria.id}
                 title={categoria.descricao}
               />
