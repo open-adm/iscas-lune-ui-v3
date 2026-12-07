@@ -67,12 +67,6 @@ export function ViewCarrinho() {
         <LoadingApp height="350px" />
       ) : (
         <>
-          <BoxApp padding="0.5rem">
-            <AlertApp
-              tipo="warning"
-              texto="Atenção, nosso tempo mínimo de entrega do pedido é de 30 dias."
-            />
-          </BoxApp>
           <GridApp container spacing={2}>
             <GridApp sm={8} xs={12} md={8}>
               <BoxApp
